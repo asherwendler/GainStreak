@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
 import "./globals.css";
 import TimezoneSync from "@/components/TimezoneSync";
+import BottomNav from "@/components/BottomNav";
 
 const nunito = Nunito({
   variable: "--font-nunito",
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <TimezoneSync />
         {children}
+        <BottomNav />
       </body>
     </html>
   );

@@ -10,6 +10,9 @@ import { groupByExercise, stars } from "@/lib/workouts";
 import { getLocalHour, getToday } from "@/lib/dates";
 import { getStreakData } from "@/lib/data/streak";
 import StreakCard from "@/components/StreakCard";
+import LevelCard from "@/components/LevelCard";
+import BadgePopup from "@/components/BadgePopup";
+import { getAchievements } from "@/lib/data/achievements";
 import { sumMeals } from "@/lib/nutrition";
 import MacroProgress from "@/components/MacroProgress";
 import SupplementChecklist from "@/components/SupplementChecklist";
@@ -75,6 +78,7 @@ async function Dashboard() {
     getStreakData(user.id, profile, today),
     getLocalHour(),
   ]);
+  const achievements = await getAchievements(profile, streak, today);
   const todaysWeighIn = weighIns.find((w) => w.date === today);
   const eaten = sumMeals(meals);
   const sets = workout?.sets ?? [];
@@ -96,7 +100,9 @@ async function Dashboard() {
         </div>
       </header>
 
+      <BadgePopup badges={achievements.newBadges.map(({ id, emoji, name, how }) => ({ id, emoji, name, how }))} />
       <StreakCard streak={streak} today={today} hour={hour} eaten={eaten} targets={streak.todayTargets} />
+      <LevelCard a={achievements} />
 
       <MacroProgress eaten={eaten} targets={t} />
       <p className="muted small center-text">

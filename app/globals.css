@@ -1026,3 +1026,158 @@ textarea:focus {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* ---------- Phase 8a: XP, levels, badges ---------- */
+.level-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.level-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 1.3rem;
+  color: white;
+  background: #1cb0f6;
+  box-shadow: 0 4px 0 #1899d6;
+}
+
+.level-title {
+  font-weight: 900;
+  font-size: 1.15rem;
+}
+
+.xp-fill {
+  background: #1cb0f6;
+}
+
+.badge-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  font-size: 1.3rem;
+}
+
+.badge-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border: 2px solid #e5e5e5;
+  border-radius: 14px;
+}
+
+.badge.earned {
+  border-color: #ffc800;
+  background: #fffbea;
+}
+
+.badge.locked {
+  opacity: 0.6;
+}
+
+.badge-emoji {
+  font-size: 2rem;
+}
+
+.xp-rules {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.xp-rules li {
+  display: flex;
+  justify-content: space-between;
+}
+
+.popup-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.popup {
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+  animation: flame-pop 0.5s ease-out;
+}
+
+.popup-emoji {
+  font-size: 3rem;
+}
+
+.popup-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup {
+    animation: none;
+  }
+}
+
+/* ---------- Bottom navigation ---------- */
+body {
+  padding-bottom: 76px;
+}
+
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: white;
+  border-top: 2px solid #e5e5e5;
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  z-index: 40;
+}
+
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 0;
+  border-radius: 10px;
+}
+
+.bottom-nav a span:first-child {
+  font-size: 1.35rem;
+}
+
+.bottom-nav a.active {
+  color: #1cb0f6;
+  background: #ddf4ff;
+}

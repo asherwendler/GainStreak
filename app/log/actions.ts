@@ -4,6 +4,7 @@ import { refresh } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { isDateString } from "@/lib/dates";
 import { snapshotDay } from "@/lib/data/streak";
+import { aiConfigured, estimateMeal, type EstimatedItem } from "@/lib/ai/estimateMeal";
 
 export type MealFormState = { ok?: boolean; error?: string; message?: string };
 
@@ -11,9 +12,21 @@ const LIMITS = { calories: 10000, protein: 1000, carbs: 1000, fat: 1000 };
 
 /** Reads and checks the food fields shared by the add and edit forms. */
 function readFood(fd: FormData) {
-  const name = String(fd.get("name") ?? "").trim();
-  const servings = Number(fd.get("servings") || 1);
-  const macro = (k: keyof typeof LIMITS) => Number(fd.get(k) || 0);
+  return checkFood({
+    name: fd.get("name"),
+    servings: fd.get("servings") || 1,
+    calories: fd.get("calories"),
+    protein: fd.get("protein"),
+    carbs: fd.get("carbs"),
+    fat: fd.get("fat"),
+  });
+}
+
+/** Cleans up and checks one food (from a form or from the AI). */
+function checkFood(raw: Record<string, unknown>) {
+  const name = String(raw.name ?? "").trim();
+  const servings = Number(raw.servings || 1);
+  const macro = (k: keyof typeof LIMITS) => Math.round(Number(raw[k] || 0) * 10) / 10;
   const food = {
     name,
     servings,
@@ -103,4 +116,74 @@ export async function deleteSavedFood(fd: FormData) {
   const supabase = await createClient();
   await supabase.from("saved_foods").delete().eq("id", Number(fd.get("id")));
   refresh();
+}
+
+// ---------- AI meal entry (Phase 7) ----------
+
+const MAX_ESTIMATES_PER_DAY = 40;
+
+export type EstimateState = {
+  error?: string;
+  items?: EstimatedItem[];
+  note?: string;
+  description?: string;
+};
+
+/** Sends the description to Claude and returns items for the user to review. Saves nothing. */
+export async function estimateMealAction(_prev: EstimateState, fd: FormData): Promise<EstimateState> {
+  const description = String(fd.get("description") ?? "").trim();
+  if (!description) return { error: "Describe what you ate first." };
+  if (description.length > 500) return { error: "Keep it under 500 characters.", description };
+  if (!aiConfigured()) {
+    return { error: "AI isn't set up yet: add ANTHROPIC_API_KEY to .env.local (and to Vercel).", description };
+  }
+
+  const supabase = await createClient();
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user) return { error: "Please log in again." };
+
+  // Daily cap, so a bug can't run up the API bill.
+  const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+  const { count } = await supabase
+    .from("ai_requests")
+    .select("id", { count: "exact", head: true })
+    .gte("created_at", since);
+  if ((count ?? 0) >= MAX_ESTIMATES_PER_DAY) {
+    return { error: `You've used all ${MAX_ESTIMATES_PER_DAY} AI estimates for today. Add food by hand for now.`, description };
+  }
+  await supabase.from("ai_requests").insert({});
+
+  try {
+    const { items, note } = await estimateMeal(description);
+    const clean = items
+      .map((i) => checkFood(i).food)
+      .filter((f): f is NonNullable<typeof f> => Boolean(f))
+      .map((f) => ({ ...f, name: f.name.slice(0, 100) }));
+    if (clean.length === 0) return { error: note || "Couldn't find any food in that.", description };
+    return { items: clean, note, description };
+  } catch (e) {
+    console.error("AI estimate failed:", e);
+    return { error: "The AI estimate failed. Try again in a moment.", description };
+  }
+}
+
+/** Saves the reviewed AI items to the food log. */
+export async function addAiMeals(date: string, items: EstimatedItem[]): Promise<MealFormState> {
+  if (!isDateString(date)) return { error: "Invalid date." };
+  if (!Array.isArray(items) || items.length === 0 || items.length > 20) return { error: "Nothing to add." };
+
+  const foods = [];
+  for (const item of items) {
+    const { food, error } = checkFood(item as unknown as Record<string, unknown>);
+    if (!food) return { error: `${item?.name ?? "An item"}: ${error}` };
+    foods.push({ ...food, eaten_on: date, source: "ai" as const });
+  }
+
+  await snapshotDay(date);
+  const supabase = await createClient();
+  const { error } = await supabase.from("meal_logs").insert(foods);
+  if (error) return { error: error.message };
+
+  refresh();
+  return { ok: true, message: `Added ${foods.length} item${foods.length === 1 ? "" : "s"}.` };
 }

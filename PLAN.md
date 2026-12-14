@@ -46,8 +46,12 @@ Stack: Next.js (app) · Supabase (database + login) · GitHub (code) · Vercel (
   - [x] Streak card: flame + count, longest streak, Mon–Sun week circles, today's checklist (4 macros + workout/rest day)
   - [x] Today never breaks the streak while in progress; back-filling a past day can repair it
   - [x] Reminder banner after 6 pm with hours left and what's still needed (in-app only)
-- [ ] **7. AI meal entry** — plain-language meal → Claude estimates macros → user approves
+- [~] **7. AI meal entry** — plain-language meal → Claude estimates macros → user approves — **built, switched off (no API key)**
+  - [x] `lib/ai/estimateMeal.ts`: Claude Opus 5.5 with a fixed JSON reply format; key read on the server only
+  - [x] Review list on Food log (edit/remove items, "Add all"); AI items tagged ✨ AI
+  - [x] `ai_requests` table caps estimates at 40/day per account (`supabase/006_ai_requests.sql`)
+  - [ ] Turn on: add `ANTHROPIC_API_KEY` to `.env.local` and Vercel env vars — the box appears automatically
 - [ ] **8. Extras (if time)** — XP + badges, weekly summary, friends leaderboard, polish
 
 ## Database tables (planned)
-profiles ✓ · meal_logs ✓ · saved_foods ✓ · workouts ✓ · workout_sets ✓ · supplements ✓ · supplement_logs ✓ · weigh_ins ✓ · day_targets ✓ (+ badges, friends later). Every table uses row-level security so users only see their own rows.
+profiles ✓ · meal_logs ✓ · saved_foods ✓ · workouts ✓ · workout_sets ✓ · supplements ✓ · supplement_logs ✓ · weigh_ins ✓ · day_targets ✓ · ai_requests ✓ (+ badges, friends later). Every table uses row-level security so users only see their own rows.

@@ -956,3 +956,73 @@ label.check input {
     animation: none;
   }
 }
+
+/* ---------- Phase 7: AI meal entry ---------- */
+textarea {
+  width: 100%;
+  font: inherit;
+  padding: 12px 14px;
+  border: 2px solid #e5e5e5;
+  border-radius: 12px;
+  resize: vertical;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--green);
+}
+
+.ai-box {
+  border-color: #cfe9ff;
+}
+
+.ai-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ai-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 2px solid #eef0ea;
+  border-radius: 12px;
+}
+
+.ai-item .row {
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-item .row input {
+  flex: 1;
+  font-weight: 800;
+}
+
+.ai-fields {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.ai-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.ai-fields input {
+  padding: 6px 8px;
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .ai-fields {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

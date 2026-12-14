@@ -9,6 +9,8 @@ import { sumMeals } from "@/lib/nutrition";
 import { calculateTargets } from "@/lib/targets";
 import MacroProgress from "@/components/MacroProgress";
 import AddFoodForm from "./AddFoodForm";
+import AiMealBox from "./AiMealBox";
+import { aiConfigured } from "@/lib/ai/estimateMeal";
 import MealRow from "./MealRow";
 import { deleteSavedFood, logSavedFood } from "./actions";
 
@@ -50,6 +52,9 @@ async function LogContent({ searchParams }: { searchParams: PageProps<"/log">["s
       <DayNav basePath="/log" date={date} today={today} />
 
       <MacroProgress eaten={eaten} targets={targets} />
+
+      {/* Only shown once ANTHROPIC_API_KEY is set (see PLAN.md, Phase 7). */}
+      {aiConfigured() && <AiMealBox key={`ai-${date}`} date={date} />}
 
       {saved.length > 0 && (
         <section className="card">

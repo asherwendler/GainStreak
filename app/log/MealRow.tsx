@@ -39,6 +39,7 @@ export default function MealRow({ meal }: { meal: MealEntry }) {
           {meal.name}
           {meal.servings !== 1 && <span className="muted"> × {fmt(meal.servings)}</span>}
           {meal.source === "saved" && <span className="tag">saved</span>}
+          {meal.source === "ai" && <span className="tag" title="Estimated by AI">✨ AI</span>}
         </strong>
         <span className="muted small">
           {Math.round(t.calories)} cal · P {fmt(t.protein)}g · C {fmt(t.carbs)}g · F {fmt(t.fat)}g

@@ -7,7 +7,9 @@ import { calculateTargets, DAY_NAMES, formatHeight } from "@/lib/targets";
 import { getMeals } from "@/lib/data/meals";
 import { getWorkout } from "@/lib/data/workouts";
 import { groupByExercise, stars } from "@/lib/workouts";
-import { getToday } from "@/lib/dates";
+import { getLocalHour, getToday } from "@/lib/dates";
+import { getStreakData } from "@/lib/data/streak";
+import StreakCard from "@/components/StreakCard";
 import { sumMeals } from "@/lib/nutrition";
 import MacroProgress from "@/components/MacroProgress";
 import SupplementChecklist from "@/components/SupplementChecklist";
@@ -64,12 +66,14 @@ async function Dashboard() {
 
   const t = calculateTargets(profile);
   const today = await getToday();
-  const [meals, workout, supplements, takenIds, weighIns] = await Promise.all([
+  const [meals, workout, supplements, takenIds, weighIns, streak, hour] = await Promise.all([
     getMeals(today),
     getWorkout(today),
     getSupplements(),
     getTakenIds(today),
     getWeighIns(),
+    getStreakData(user.id, profile, today),
+    getLocalHour(),
   ]);
   const todaysWeighIn = weighIns.find((w) => w.date === today);
   const eaten = sumMeals(meals);
@@ -91,6 +95,8 @@ async function Dashboard() {
           </form>
         </div>
       </header>
+
+      <StreakCard streak={streak} today={today} hour={hour} eaten={eaten} targets={streak.todayTargets} />
 
       <MacroProgress eaten={eaten} targets={t} />
       <p className="muted small center-text">

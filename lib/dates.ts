@@ -54,3 +54,17 @@ export function formatDay(date: string, today: string) {
     day: "numeric",
   }).format(new Date(`${date}T00:00:00Z`));
 }
+
+/** The current hour (0–23) in the user's time zone. */
+export async function getLocalHour() {
+  const tz = await getTimeZone();
+  await io();
+  return Number(
+    new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", hourCycle: "h23" }).format(new Date()),
+  );
+}
+
+/** 0 = Sun ... 6 = Sat for a YYYY-MM-DD date. */
+export function weekdayOf(date: string) {
+  return new Date(`${date}T00:00:00Z`).getUTCDay();
+}

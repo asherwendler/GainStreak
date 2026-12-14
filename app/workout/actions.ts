@@ -4,6 +4,7 @@ import { refresh } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { isDateString } from "@/lib/dates";
 import { cleanExerciseName } from "@/lib/workouts";
+import { snapshotDay } from "@/lib/data/streak";
 
 export type WorkoutFormState = { ok?: boolean; error?: string; message?: string };
 
@@ -44,6 +45,7 @@ export async function addSet(_prev: WorkoutFormState, fd: FormData): Promise<Wor
   const set = readSet(fd);
   if ("error" in set) return { error: set.error };
 
+  await snapshotDay(date);
   const supabase = await createClient();
 
   // Reuse the spelling you've used before ("bench press" -> "Bench Press").

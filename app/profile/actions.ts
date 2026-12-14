@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ACTIVITY_LEVELS, PACES } from "@/lib/targets";
+import { refreshTodayTargets } from "@/lib/data/streak";
 
 export type ProfileState = { error?: string };
 
@@ -60,5 +61,6 @@ export async function saveProfile(_prev: ProfileState, formData: FormData): Prom
   });
 
   if (error) return { error: error.message };
+  await refreshTodayTargets();
   redirect("/");
 }

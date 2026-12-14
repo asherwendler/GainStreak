@@ -828,3 +828,131 @@ label.check input {
   width: 18px;
   border-top: 2px dashed var(--blue);
 }
+
+/* ---------- Phase 6: streak ---------- */
+.streak {
+  gap: 14px !important;
+}
+
+.streak-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.flame {
+  font-size: 3rem;
+  line-height: 1;
+  filter: grayscale(1) opacity(0.45);
+  transition: filter 0.3s;
+}
+
+.streak.lit .flame {
+  filter: none;
+  animation: flame-pop 0.8s ease-out;
+}
+
+@keyframes flame-pop {
+  0% { transform: scale(0.6) rotate(-8deg); }
+  60% { transform: scale(1.25) rotate(4deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.streak.lit {
+  border-color: var(--orange);
+  background: linear-gradient(180deg, #fff7e8 0%, #ffffff 70%);
+}
+
+.streak-count {
+  font-size: 2.2rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--orange);
+}
+
+.streak-count span {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.week {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+
+.week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.week-day .circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  background: #eceee6;
+  color: white;
+}
+
+.week-day.done .circle {
+  background: var(--orange);
+}
+
+.week-day.today .circle {
+  background: white;
+  border: 3px solid var(--orange);
+}
+
+.week-day.future .circle {
+  background: transparent;
+  border: 2px dashed #dfe3d6;
+}
+
+.today-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.today-list li {
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.today-list .ok {
+  background: #e9f8dc;
+  color: var(--green-dark);
+}
+
+.today-list .todo {
+  background: #fff1e0;
+  color: #c27400;
+}
+
+.reminder {
+  background: #fff1e0;
+  border: 2px solid var(--orange);
+  color: #8a4b00;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streak.lit .flame {
+    animation: none;
+  }
+}

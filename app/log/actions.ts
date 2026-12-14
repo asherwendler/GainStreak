@@ -3,6 +3,7 @@
 import { refresh } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { isDateString } from "@/lib/dates";
+import { snapshotDay } from "@/lib/data/streak";
 
 export type MealFormState = { ok?: boolean; error?: string; message?: string };
 
@@ -41,6 +42,7 @@ export async function addMeal(_prev: MealFormState, fd: FormData): Promise<MealF
   const { food, error } = readFood(fd);
   if (!food) return { error };
 
+  await snapshotDay(date);
   const supabase = await createClient();
   const { error: insertError } = await supabase
     .from("meal_logs")
@@ -85,6 +87,7 @@ export async function deleteMeal(fd: FormData) {
 export async function logSavedFood(fd: FormData) {
   const date = readDate(fd);
   if (!date) return;
+  await snapshotDay(date);
   const supabase = await createClient();
   const { data: food } = await supabase
     .from("saved_foods")

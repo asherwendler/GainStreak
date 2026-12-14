@@ -6,6 +6,7 @@ import { addDays, getToday, isDateString } from "@/lib/dates";
 import { canAdjust, checkPace } from "@/lib/progress";
 import { getWeighIns } from "@/lib/data/weighins";
 import { getUserAndProfile } from "@/lib/data/profile";
+import { refreshTodayTargets } from "@/lib/data/streak";
 
 export type WeighInState = { ok?: boolean; error?: string; message?: string };
 
@@ -44,6 +45,7 @@ export async function saveWeighIn(_prev: WeighInState, fd: FormData): Promise<We
   if (error) return { error: error.message };
 
   await syncCurrentWeight(supabase, user.id);
+  await refreshTodayTargets();
   refresh();
   return { ok: true, message: `Saved ${Math.round(weight * 10) / 10} lb.` };
 }
@@ -54,6 +56,7 @@ export async function deleteWeighIn(fd: FormData) {
   if (!userData.user) return;
   await supabase.from("weigh_ins").delete().eq("id", Number(fd.get("id")));
   await syncCurrentWeight(supabase, userData.user.id);
+  await refreshTodayTargets();
   refresh();
 }
 
@@ -69,6 +72,7 @@ export async function applyAdjustment() {
   const next = Math.max(-1000, Math.min(1000, profile.calorie_adjustment + check.suggestion));
   const supabase = await createClient();
   await supabase.from("profiles").update({ calorie_adjustment: next, adjusted_on: today }).eq("id", user.id);
+  await refreshTodayTargets();
   refresh();
 }
 
@@ -77,5 +81,6 @@ export async function resetAdjustment() {
   if (!user) return;
   const supabase = await createClient();
   await supabase.from("profiles").update({ calorie_adjustment: 0, adjusted_on: null }).eq("id", user.id);
+  await refreshTodayTargets();
   refresh();
 }

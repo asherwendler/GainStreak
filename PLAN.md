@@ -51,11 +51,14 @@ Stack: Next.js (app) · Supabase (database + login) · GitHub (code) · Vercel (
   - [x] Review list on Food log (edit/remove items, "Add all"); AI items tagged ✨ AI
   - [x] `ai_requests` table caps estimates at 40/day per account (`supabase/006_ai_requests.sql`)
   - [ ] Turn on: add `ANTHROPIC_API_KEY` to `.env.local` and Vercel env vars — the box appears automatically
-- [ ] **8. Extras (if time)** — XP + badges, weekly summary, friends leaderboard, polish
+- [x] **8. Extras** — XP + badges, weekly summary, friends leaderboard, polish
   - [x] **8a. XP, levels, badges + bottom nav** — XP from logged data (food day +10, workout +20, streak day +30, weigh-in +5), level every 500 XP; 13 badges on `/badges`; "New badge!" pop-up once per badge (`user_badges`, `supabase/007_user_badges.sql`); bottom nav bar on every page
   - [x] **8b. Weekly summary** — `/week` page (← → between weeks) with streak days, avg calories/protein vs target, workouts + avg rating, heaviest set, weight change, XP this week; "Your week" card on dashboard
   - [x] "Made for MIS325" footer on every page (Stage 2 requirement)
-  - [ ] **8c. Friends leaderboard** — usernames, friend requests, streak leaderboard via a public scorecard (`public_stats`)
+  - [x] **8c. Friends leaderboard** — `/friends`: pick a username, send/accept/decline/cancel requests, remove friends, leaderboard ranked by current streak then weekly XP (`supabase/008_friends.sql`)
+    - Privacy: friends only read a public scorecard (`public_stats`: username, streak, XP, level), never meals/workouts/weight; exact-username lookup only (`find_user_id`). Checked in SQL as a stranger account: 0 rows visible.
+    - Scorecard refreshes whenever that user opens the dashboard or Friends page
+    - [ ] Still to test with a real second account (send → accept → both see each other)
 
 ## Database tables (planned)
-profiles ✓ · meal_logs ✓ · saved_foods ✓ · workouts ✓ · workout_sets ✓ · supplements ✓ · supplement_logs ✓ · weigh_ins ✓ · day_targets ✓ · ai_requests ✓ · user_badges ✓ (+ friends tables in 8c). Every table uses row-level security so users only see their own rows.
+profiles ✓ · meal_logs ✓ · saved_foods ✓ · workouts ✓ · workout_sets ✓ · supplements ✓ · supplement_logs ✓ · weigh_ins ✓ · day_targets ✓ · ai_requests ✓ · user_badges ✓ · public_stats ✓ · friendships ✓. Every table uses row-level security so users only see their own rows.

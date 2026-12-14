@@ -9,6 +9,7 @@ const TABS = [
   { href: "/workout", icon: "🏋️", label: "Workout" },
   { href: "/progress", icon: "📈", label: "Progress" },
   { href: "/badges", icon: "🏅", label: "Badges" },
+  { href: "/friends", icon: "👥", label: "Friends" },
 ];
 
 export default function BottomNav() {

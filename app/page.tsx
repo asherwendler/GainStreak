@@ -14,6 +14,8 @@ import LevelCard from "@/components/LevelCard";
 import BadgePopup from "@/components/BadgePopup";
 import { getAchievements } from "@/lib/data/achievements";
 import { weekOf } from "@/lib/streak";
+import { getWeekSummary } from "@/lib/data/week";
+import { syncMyStats } from "@/lib/data/friends";
 import { sumMeals } from "@/lib/nutrition";
 import MacroProgress from "@/components/MacroProgress";
 import SupplementChecklist from "@/components/SupplementChecklist";
@@ -79,9 +81,20 @@ async function Dashboard() {
     getStreakData(user.id, profile, today),
     getLocalHour(),
   ]);
-  const achievements = await getAchievements(profile, streak, today);
+  const [achievements, week] = await Promise.all([
+    getAchievements(profile, streak, today),
+    getWeekSummary(today, today, streak),
+  ]);
+  // Keep my public scorecard (friends leaderboard) up to date.
+  await syncMyStats(user.id, {
+    currentStreak: streak.current,
+    longestStreak: streak.longest,
+    weekXp: week.xp,
+    totalXp: achievements.xp,
+    level: achievements.level.level,
+  });
   const thisWeek = weekOf(today).filter((d) => d <= today);
-  const weekDone = thisWeek.filter((d) => streak.days.get(d)?.complete).length;
+  const weekDone = week.completed;
   const todaysWeighIn = weighIns.find((w) => w.date === today);
   const eaten = sumMeals(meals);
   const sets = workout?.sets ?? [];

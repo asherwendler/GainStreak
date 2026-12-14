@@ -1181,3 +1181,22 @@ body {
   color: #1cb0f6;
   background: #ddf4ff;
 }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 16px 0 8px;
+}
+
+/* ---------- Phase 8b: weekly summary ---------- */
+.week-link {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+}

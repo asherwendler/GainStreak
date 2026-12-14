@@ -20,6 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <TimezoneSync />
         {children}
+        <footer className="site-footer">Made for MIS325</footer>
         <BottomNav />
       </body>
     </html>

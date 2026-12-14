@@ -53,8 +53,9 @@ Stack: Next.js (app) · Supabase (database + login) · GitHub (code) · Vercel (
   - [ ] Turn on: add `ANTHROPIC_API_KEY` to `.env.local` and Vercel env vars — the box appears automatically
 - [ ] **8. Extras (if time)** — XP + badges, weekly summary, friends leaderboard, polish
   - [x] **8a. XP, levels, badges + bottom nav** — XP from logged data (food day +10, workout +20, streak day +30, weigh-in +5), level every 500 XP; 13 badges on `/badges`; "New badge!" pop-up once per badge (`user_badges`, `supabase/007_user_badges.sql`); bottom nav bar on every page
-  - [ ] **8b. Weekly summary** — `/week` page with days completed, averages vs target, workouts, weight change, heaviest set
+  - [x] **8b. Weekly summary** — `/week` page (← → between weeks) with streak days, avg calories/protein vs target, workouts + avg rating, heaviest set, weight change, XP this week; "Your week" card on dashboard
+  - [x] "Made for MIS325" footer on every page (Stage 2 requirement)
   - [ ] **8c. Friends leaderboard** — usernames, friend requests, streak leaderboard via a public scorecard (`public_stats`)
 
 ## Database tables (planned)
-profiles ✓ · meal_logs ✓ · saved_foods ✓ · workouts ✓ · workout_sets ✓ · supplements ✓ · supplement_logs ✓ · weigh_ins ✓ · day_targets ✓ · ai_requests ✓ · user_badges ✓ (+, friends later). Every table uses row-level security so users only see their own rows.
+profiles ✓ · meal_logs ✓ · saved_foods ✓ · workouts ✓ · workout_sets ✓ · supplements ✓ · supplement_logs ✓ · weigh_ins ✓ · day_targets ✓ · ai_requests ✓ · user_badges ✓ (+ friends tables in 8c). Every table uses row-level security so users only see their own rows.

@@ -13,6 +13,7 @@ import StreakCard from "@/components/StreakCard";
 import LevelCard from "@/components/LevelCard";
 import BadgePopup from "@/components/BadgePopup";
 import { getAchievements } from "@/lib/data/achievements";
+import { weekOf } from "@/lib/streak";
 import { sumMeals } from "@/lib/nutrition";
 import MacroProgress from "@/components/MacroProgress";
 import SupplementChecklist from "@/components/SupplementChecklist";
@@ -79,6 +80,8 @@ async function Dashboard() {
     getLocalHour(),
   ]);
   const achievements = await getAchievements(profile, streak, today);
+  const thisWeek = weekOf(today).filter((d) => d <= today);
+  const weekDone = thisWeek.filter((d) => streak.days.get(d)?.complete).length;
   const todaysWeighIn = weighIns.find((w) => w.date === today);
   const eaten = sumMeals(meals);
   const sets = workout?.sets ?? [];
@@ -103,6 +106,10 @@ async function Dashboard() {
       <BadgePopup badges={achievements.newBadges.map(({ id, emoji, name, how }) => ({ id, emoji, name, how }))} />
       <StreakCard streak={streak} today={today} hour={hour} eaten={eaten} targets={streak.todayTargets} />
       <LevelCard a={achievements} />
+      <Link href="/week" className="card week-link">
+        <span>📅 <strong>Your week</strong> · {weekDone}/{thisWeek.length} streak days so far</span>
+        <span className="link small">Summary →</span>
+      </Link>
 
       <MacroProgress eaten={eaten} targets={t} />
       <p className="muted small center-text">

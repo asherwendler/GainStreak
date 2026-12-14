@@ -5,6 +5,8 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { getUserAndProfile } from "@/lib/data/profile";
 import { calculateTargets, DAY_NAMES, formatHeight } from "@/lib/targets";
 import { getMeals } from "@/lib/data/meals";
+import { getWorkout } from "@/lib/data/workouts";
+import { groupByExercise, stars } from "@/lib/workouts";
 import { getToday } from "@/lib/dates";
 import { sumMeals } from "@/lib/nutrition";
 import MacroProgress from "@/components/MacroProgress";
@@ -58,7 +60,11 @@ async function Dashboard() {
 
   const t = calculateTargets(profile);
   const today = await getToday();
-  const eaten = sumMeals(await getMeals(today));
+  const [meals, workout] = await Promise.all([getMeals(today), getWorkout(today)]);
+  const eaten = sumMeals(meals);
+  const sets = workout?.sets ?? [];
+  const exerciseCount = groupByExercise(sets).length;
+  const isGymDay = profile.gym_days.includes(new Date(`${today}T00:00:00Z`).getUTCDay());
   const gained = profile.current_weight - profile.start_weight;
   const totalToGain = profile.goal_weight - profile.start_weight;
   const progress = totalToGain > 0 ? Math.min(100, Math.max(0, (gained / totalToGain) * 100)) : 0;
@@ -80,6 +86,31 @@ async function Dashboard() {
         Target: {t.maintenance.toLocaleString()} to maintain + {t.surplus} surplus to gain {profile.pace} lb/week
       </p>
       <Link href="/log" className="button">+ Log food</Link>
+
+      <section className="card">
+        <h2>Today&apos;s workout</h2>
+        {sets.length > 0 ? (
+          <>
+            <p>
+              <strong>Done ✓</strong> · {exerciseCount} exercise{exerciseCount === 1 ? "" : "s"} · {sets.length} set
+              {sets.length === 1 ? "" : "s"}
+              {workout?.rating ? <span className="stars-text"> · {stars(workout.rating)}</span> : null}
+            </p>
+            {!workout?.rating && <p className="muted small">Don&apos;t forget to rate it.</p>}
+            <Link href="/workout" className="link">View workout →</Link>
+          </>
+        ) : isGymDay ? (
+          <>
+            <p className="muted">It&apos;s a gym day. Log at least one set to keep your streak.</p>
+            <Link href="/workout" className="button secondary-button">🏋️ Log workout</Link>
+          </>
+        ) : (
+          <>
+            <p>Rest day 😴 — just hit your macros.</p>
+            <Link href="/workout" className="link small">Log a workout anyway →</Link>
+          </>
+        )}
+      </section>
 
       <section className="card">
         <h2>Weight goal</h2>

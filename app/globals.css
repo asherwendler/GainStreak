@@ -549,3 +549,121 @@ label.check input {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ---------- Phase 4: workout log ---------- */
+.hint {
+  background: #eaf7ff;
+  color: #0b6e9c;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.sets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.set {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+
+.set:first-child {
+  border-top: none;
+}
+
+.set-num {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eef2e6;
+  font-weight: 900;
+  font-size: 0.85rem;
+}
+
+.set-text {
+  flex: 1;
+  font-weight: 800;
+}
+
+.add-set {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.add-set input {
+  width: 84px;
+  padding: 8px 10px;
+}
+
+.add-set .error {
+  width: 100%;
+}
+
+.stars {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.star {
+  position: relative;
+  cursor: pointer;
+}
+
+.star input {
+  position: absolute;
+  opacity: 0;
+}
+
+.star span[aria-hidden] {
+  font-size: 2.4rem;
+  line-height: 1;
+  color: #dfe3d6;
+  transition: color 0.1s;
+}
+
+/* Light up the chosen star and every star before it (they come later in the HTML). */
+.star:has(input:checked) span[aria-hidden],
+.star:has(input:checked) ~ .star span[aria-hidden],
+.stars:not(:has(input:checked)) .star:hover span[aria-hidden],
+.stars:not(:has(input:checked)) .star:hover ~ .star span[aria-hidden] {
+  color: #ffc800;
+}
+
+.star input:focus-visible + span {
+  outline: 3px solid var(--blue);
+  border-radius: 6px;
+}
+
+.stars-text {
+  color: #e0a800;
+  letter-spacing: 1px;
+}
+
+.secondary-button {
+  background: var(--blue);
+  box-shadow: 0 4px 0 #1899d6;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

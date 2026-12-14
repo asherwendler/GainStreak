@@ -3,7 +3,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getUserAndProfile } from "@/lib/data/profile";
 import { getMeals, getSavedFoods } from "@/lib/data/meals";
-import { addDays, formatDay, getToday, isDateString } from "@/lib/dates";
+import { formatDay, getToday, isDateString } from "@/lib/dates";
+import DayNav from "@/components/DayNav";
 import { sumMeals } from "@/lib/nutrition";
 import { calculateTargets } from "@/lib/targets";
 import MacroProgress from "@/components/MacroProgress";
@@ -46,15 +47,7 @@ async function LogContent({ searchParams }: { searchParams: PageProps<"/log">["s
         <h1 className="title">Food log</h1>
       </header>
 
-      <nav className="daynav" aria-label="Choose day">
-        <Link href={`/log?date=${addDays(date, -1)}`} className="daybtn" aria-label="Previous day">←</Link>
-        <strong>{dayLabel}</strong>
-        {date < today ? (
-          <Link href={`/log?date=${addDays(date, 1)}`} className="daybtn" aria-label="Next day">→</Link>
-        ) : (
-          <span className="daybtn disabled" aria-hidden>→</span>
-        )}
-      </nav>
+      <DayNav basePath="/log" date={date} today={today} />
 
       <MacroProgress eaten={eaten} targets={targets} />
 

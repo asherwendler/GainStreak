@@ -667,3 +667,164 @@ label.check input {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ---------- Phase 5: supplements, weigh-ins, chart ---------- */
+.section-divider {
+  border-top: 2px solid var(--border);
+  padding-top: 20px;
+  margin-top: 8px;
+}
+
+.span-2 {
+  grid-column: 1 / -1;
+}
+
+.checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.check-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 700;
+  background: #fbfbf8;
+  color: var(--text);
+  border: 2px solid var(--border);
+  box-shadow: none;
+  padding: 10px 12px;
+}
+
+.check-item .box {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  color: white;
+  font-weight: 900;
+}
+
+.check-item.on {
+  border-color: var(--green);
+  background: #f1fbe6;
+}
+
+.check-item.on .box {
+  background: var(--green);
+  border-color: var(--green-dark);
+}
+
+.check-item:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.weigh-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.weigh-row label {
+  flex: 1;
+  min-width: 130px;
+}
+
+.adjust-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart .grid {
+  stroke: #eceee6;
+  stroke-width: 1;
+}
+
+.chart .axis {
+  fill: var(--muted);
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.chart .goal-line {
+  stroke: #ffc800;
+  stroke-width: 2;
+}
+
+.chart .goal-label {
+  fill: #b38c00;
+  font-size: 12px;
+  font-weight: 800;
+  font-family: inherit;
+}
+
+.chart .pace-line {
+  stroke: var(--blue);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+
+.chart .dot {
+  fill: #b7dd8f;
+}
+
+.chart .trend-line {
+  fill: none;
+  stroke: var(--green-dark);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.key {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.dot-key {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #b7dd8f;
+}
+
+.trend-key {
+  width: 18px;
+  height: 3px;
+  background: var(--green-dark);
+}
+
+.pace-key {
+  width: 18px;
+  border-top: 2px dashed var(--blue);
+}

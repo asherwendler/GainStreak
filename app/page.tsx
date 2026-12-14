@@ -10,6 +10,10 @@ import { groupByExercise, stars } from "@/lib/workouts";
 import { getToday } from "@/lib/dates";
 import { sumMeals } from "@/lib/nutrition";
 import MacroProgress from "@/components/MacroProgress";
+import SupplementChecklist from "@/components/SupplementChecklist";
+import WeighInForm from "@/components/WeighInForm";
+import { getSupplements, getTakenIds } from "@/lib/data/supplements";
+import { getWeighIns } from "@/lib/data/weighins";
 import { logOut } from "./login/actions";
 
 export default function Home() {
@@ -60,7 +64,14 @@ async function Dashboard() {
 
   const t = calculateTargets(profile);
   const today = await getToday();
-  const [meals, workout] = await Promise.all([getMeals(today), getWorkout(today)]);
+  const [meals, workout, supplements, takenIds, weighIns] = await Promise.all([
+    getMeals(today),
+    getWorkout(today),
+    getSupplements(),
+    getTakenIds(today),
+    getWeighIns(),
+  ]);
+  const todaysWeighIn = weighIns.find((w) => w.date === today);
   const eaten = sumMeals(meals);
   const sets = workout?.sets ?? [];
   const exerciseCount = groupByExercise(sets).length;
@@ -84,6 +95,7 @@ async function Dashboard() {
       <MacroProgress eaten={eaten} targets={t} />
       <p className="muted small center-text">
         Target: {t.maintenance.toLocaleString()} to maintain + {t.surplus} surplus to gain {profile.pace} lb/week
+        {t.adjustment !== 0 && ` ${t.adjustment > 0 ? "+" : "−"} ${Math.abs(t.adjustment)} pace adjustment`}
       </p>
       <Link href="/log" className="button">+ Log food</Link>
 
@@ -113,6 +125,21 @@ async function Dashboard() {
       </section>
 
       <section className="card">
+        <h2>Supplements</h2>
+        <SupplementChecklist supplements={supplements} takenIds={takenIds} date={today} />
+      </section>
+
+      <section className="card">
+        <h2>Weigh in</h2>
+        {todaysWeighIn ? (
+          <p className="small">Today: <strong>{todaysWeighIn.weight} lb</strong> ✓ — saving again replaces it.</p>
+        ) : (
+          <p className="muted small">Weigh yourself in the morning, before eating, for the most consistent numbers.</p>
+        )}
+        <WeighInForm date={today} current={todaysWeighIn?.weight} />
+      </section>
+
+      <section className="card">
         <h2>Weight goal</h2>
         <div className="weights">
           <div><span className="muted small">Start</span><strong>{profile.start_weight} lb</strong></div>
@@ -123,6 +150,7 @@ async function Dashboard() {
         <p className="muted small">
           About {t.weeksToGoal} weeks to go at {profile.pace} lb/week.
         </p>
+        <Link href="/progress" className="link">View progress chart →</Link>
       </section>
 
       <section className="card">

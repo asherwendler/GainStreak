@@ -35,10 +35,15 @@ Stack: Next.js (app) · Supabase (database + login) · GitHub (code) · Vercel (
   - [x] Finish workout: 1–5 stars + optional note
   - [x] Dashboard "Today's workout" card (done summary / gym day prompt / rest day)
   - Streak rule: a workout counts once it has at least 1 set (rating optional)
-- [ ] **5. Supplements + weigh-ins** — daily checklist, weight entry, trend chart
+- [x] **5. Supplements + weigh-ins** — daily checklist, weight entry, trend chart
+  - [x] `supplements`, `supplement_logs`, `weigh_ins` tables + `profiles.calorie_adjustment` (`supabase/004_supplements_weighins.sql`)
+  - [x] Supplement list on Edit profile (quick-add common ones, remove keeps history); tap-to-check on dashboard
+  - [x] Dashboard weigh-in (one per day, saving again replaces it); latest weigh-in becomes "Now" weight
+  - [x] `/progress`: SVG chart (weigh-ins, 7-day average, on-pace line, goal), weigh-in list, back-fill by date
+  - [x] Pace check after 14+ days: < 75% of pace suggests +100 cal, > 125% suggests −100; user taps Apply (max once per 2 weeks), Reset available
 - [ ] **6. Streak** — daily check using the rule above, streak counter on dashboard
 - [ ] **7. AI meal entry** — plain-language meal → Claude estimates macros → user approves
 - [ ] **8. Extras (if time)** — XP + badges, weekly summary, friends leaderboard, polish
 
 ## Database tables (planned)
-profiles ✓ · meal_logs ✓ · saved_foods ✓ · workouts ✓ · workout_sets ✓ · supplements · supplement_logs · weigh_ins (+ badges, friends later). Every table uses row-level security so users only see their own rows.
+profiles ✓ · meal_logs ✓ · saved_foods ✓ · workouts ✓ · workout_sets ✓ · supplements ✓ · supplement_logs ✓ · weigh_ins ✓ (+ badges, friends later). Every table uses row-level security so users only see their own rows.

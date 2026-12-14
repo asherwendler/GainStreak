@@ -10,7 +10,7 @@ export async function getUserAndProfile() {
 
   const { data, error } = await supabase
     .from("profiles")
-    .select("height_in, age, sex, start_weight, current_weight, goal_weight, pace, activity, gym_days")
+    .select("height_in, age, sex, start_weight, current_weight, goal_weight, pace, activity, gym_days, calorie_adjustment, adjusted_on")
     .eq("id", user.id)
     .maybeSingle();
 
@@ -23,6 +23,8 @@ export async function getUserAndProfile() {
         goal_weight: Number(data.goal_weight),
         pace: Number(data.pace),
         gym_days: data.gym_days ?? [],
+        calorie_adjustment: Number(data.calorie_adjustment ?? 0),
+        adjusted_on: data.adjusted_on ?? null,
       }
     : null;
 

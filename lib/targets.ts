@@ -13,11 +13,14 @@ export type Profile = {
   pace: number; // lb per week
   activity: Activity;
   gym_days: number[]; // 0 = Sun ... 6 = Sat
+  calorie_adjustment: number; // accepted "off pace" nudge, e.g. +100
+  adjusted_on: string | null; // when it was last changed
 };
 
 export type Targets = {
   maintenance: number;
   surplus: number;
+  adjustment: number;
   calories: number;
   protein: number; // grams
   carbs: number; // grams
@@ -52,7 +55,8 @@ export function calculateTargets(p: Profile): Targets {
 
   // Extra calories per day to gain `pace` lb per week.
   const surplus = (p.pace * CALORIES_PER_LB) / 7;
-  const calories = Math.round((maintenance + surplus) / 10) * 10;
+  const adjustment = p.calorie_adjustment ?? 0;
+  const calories = Math.round((maintenance + surplus + adjustment) / 10) * 10;
 
   const protein = Math.round(p.current_weight); // 1 g per lb
   const fat = Math.round((calories * 0.25) / 9); // 25% of calories, 9 kcal per gram
@@ -64,6 +68,7 @@ export function calculateTargets(p: Profile): Targets {
   return {
     maintenance: Math.round(maintenance),
     surplus: Math.round(surplus),
+    adjustment,
     calories,
     protein,
     carbs,

@@ -1144,7 +1144,8 @@ textarea:focus {
 
 /* ---------- Bottom navigation ---------- */
 body {
-  padding-bottom: 76px;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    calc(76px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
 }
 
 .bottom-nav {
@@ -1241,4 +1242,52 @@ body {
   font-weight: 900;
   color: var(--orange);
   font-size: 1.1rem;
+}
+
+/* ---------- PWA: add to phone ---------- */
+.install-help details {
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.install-help summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.install-help ol {
+  padding: 10px 0 0 22px;
+  line-height: 1.6;
+}
+
+/* Already installed: no need for the steps. */
+@media (display-mode: standalone) {
+  .install-help {
+    display: none;
+  }
+}
+
+/* ---------- Phone layout ---------- */
+/* Let forms shrink to the screen instead of long menu options stretching the page. */
+.center {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+label,
+fieldset,
+input,
+select,
+textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* iPhones zoom in when you tap a text box smaller than 16px. */
+@media (max-width: 768px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }

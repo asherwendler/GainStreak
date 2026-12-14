@@ -59,6 +59,15 @@ Stack: Next.js (app) · Supabase (database + login) · GitHub (code) · Vercel (
     - Privacy: friends only read a public scorecard (`public_stats`: username, streak, XP, level), never meals/workouts/weight; exact-username lookup only (`find_user_id`). Checked in SQL as a stranger account: 0 rows visible.
     - Scorecard refreshes whenever that user opens the dashboard or Friends page
     - [ ] Still to test with a real second account (send → accept → both see each other)
+- [~] **9. Install on phones (PWA)** — built and tested on the `pwa` branch, **not live yet**
+  - [x] Flame app icon (`design/app-icon.svg`) + manifest so it opens full screen
+  - [x] Login rule lets phones read the icon/manifest/offline files while signed out; private pages still go to login
+  - [x] "You're offline" page (`public/sw.js` saves only `offline.html`, never personal data)
+  - [x] "Add to your phone" steps on Edit profile (hidden once installed)
+  - [x] Phone layout: fixed sideways scrolling on Edit profile and Food log, notch/home bar spacing, no zoom when tapping text boxes
+  - [ ] Merge `pwa` into `main` to put it live
+  - [ ] Test on a real iPhone and Android phone
+  - [ ] Later: streak reminder notifications, forgot password, delete account
 
 ## Database tables (planned)
 profiles ✓ · meal_logs ✓ · saved_foods ✓ · workouts ✓ · workout_sets ✓ · supplements ✓ · supplement_logs ✓ · weigh_ins ✓ · day_targets ✓ · ai_requests ✓ · user_badges ✓ · public_stats ✓ · friendships ✓. Every table uses row-level security so users only see their own rows.

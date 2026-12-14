@@ -1,0 +1,6 @@
+<!-- Source drawing for the app icon. The PNG sizes in public/icons and app/ are made from this. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#58cc02"/>
+  <path fill="#ff9600" d="M268 92c10 62-30 92-62 130-28 34-50 64-50 106 0 60 44 104 100 104s100-44 100-104c0-48-24-84-44-108-4 24-14 40-30 50 8-62 4-128-14-178z"/>
+  <path fill="#ffd43b" d="M258 270c4 34-44 52-44 98 0 28 18 48 42 48s42-20 42-48c0-38-28-60-40-98z"/>
+</svg>

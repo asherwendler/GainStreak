@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getUserAndProfile } from "@/lib/data/profile";
 import ProfileForm from "./ProfileForm";
 import SupplementManager from "./SupplementManager";
+import InstallHelp from "@/components/InstallHelp";
 import { getSupplements } from "@/lib/data/supplements";
 
 export default function ProfilePage() {
@@ -37,6 +38,7 @@ async function ProfileContent() {
           <SupplementManager supplements={supplements} />
         </section>
       )}
+      {profile && <InstallHelp />}
     </>
   );
 }

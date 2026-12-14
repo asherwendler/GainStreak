@@ -11,12 +11,16 @@ Stack: Next.js (app) · Supabase (database + login) · GitHub (code) · Vercel (
 - **Streak:** a day counts only if calories, protein, carbs and fat are all within 90–110% of target **and** a workout is logged. On days that aren't one of the user's chosen gym days, macros alone count.
 
 ## Phases
-- [ ] **1. Skeleton + deploy** — Next.js app, Supabase connection, sign up / log in / log out, deployed on Vercel
+- [x] **1. Skeleton + deploy** — Next.js app, Supabase connection, sign up / log in / log out, deployed on Vercel
   - [x] App created, Supabase packages installed
   - [x] Login / sign-up page, protected home page, log out
-  - [ ] Supabase project created + keys in `.env.local`
-  - [ ] Pushed to GitHub, imported into Vercel with env vars
-- [ ] **2. Profile & targets** — onboarding form, calorie/macro targets on dashboard
+  - [x] Supabase project created + keys in `.env.local`
+  - [x] Pushed to GitHub, imported into Vercel with env vars
+- [x] **2. Profile & targets** — onboarding form, calorie/macro targets on dashboard
+  - [x] `profiles` table + row-level security (`supabase/001_profiles.sql`, run in Supabase)
+  - [x] `/profile` form (first login + Edit profile), target math in `lib/targets.ts`
+  - [x] Dashboard: calories, protein/carbs/fat, weight goal progress, gym days
+  - [x] Supabase "Confirm email" turned off for easier sign-ups
 - [ ] **3. Meal log** — add/edit/delete meals, saved foods, today's totals vs targets
 - [ ] **4. Workout log** — exercises + sets, autocomplete, last-time hint, 1–5 rating
 - [ ] **5. Supplements + weigh-ins** — daily checklist, weight entry, trend chart

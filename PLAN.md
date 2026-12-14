@@ -21,7 +21,12 @@ Stack: Next.js (app) · Supabase (database + login) · GitHub (code) · Vercel (
   - [x] `/profile` form (first login + Edit profile), target math in `lib/targets.ts`
   - [x] Dashboard: calories, protein/carbs/fat, weight goal progress, gym days
   - [x] Supabase "Confirm email" turned off for easier sign-ups
-- [ ] **3. Meal log** — add/edit/delete meals, saved foods, today's totals vs targets
+- [x] **3. Meal log** — add/edit/delete meals, saved foods, today's totals vs targets
+  - [x] `meal_logs` + `saved_foods` tables (`supabase/002_meals.sql`, run in Supabase)
+  - [x] `/log` page: add food (per-serving macros × servings), edit, delete, day arrows
+  - [x] Saved foods: "save as favorite" + one-tap chips
+  - [x] Dashboard progress bars (orange under 90%, green 90–110%, red over) + Log food button
+  - [x] Time zone cookie so "today" is the user's local day (Vercel runs on UTC)
 - [ ] **4. Workout log** — exercises + sets, autocomplete, last-time hint, 1–5 rating
 - [ ] **5. Supplements + weigh-ins** — daily checklist, weight entry, trend chart
 - [ ] **6. Streak** — daily check using the rule above, streak counter on dashboard
@@ -29,4 +34,4 @@ Stack: Next.js (app) · Supabase (database + login) · GitHub (code) · Vercel (
 - [ ] **8. Extras (if time)** — XP + badges, weekly summary, friends leaderboard, polish
 
 ## Database tables (planned)
-profiles · meal_logs · saved_foods · supplements · supplement_logs · workouts · workout_sets · weigh_ins (+ badges, friends later). Every table uses row-level security so users only see their own rows.
+profiles ✓ · meal_logs ✓ · saved_foods ✓ · supplements · supplement_logs · workouts · workout_sets · weigh_ins (+ badges, friends later). Every table uses row-level security so users only see their own rows.

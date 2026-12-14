@@ -328,3 +328,224 @@ h2 {
     font-size: 2.4rem;
   }
 }
+
+/* ---------- Phase 3: food log + progress bars ---------- */
+.button {
+  display: block;
+  text-align: center;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--green);
+  color: white;
+  box-shadow: 0 4px 0 var(--green-dark);
+}
+
+.button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--green-dark);
+}
+
+button.secondary {
+  background: #eceee6;
+  color: var(--text);
+  box-shadow: 0 4px 0 #cfd3c4;
+}
+
+button.danger,
+.link.danger {
+  color: var(--red);
+}
+
+.title {
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progress .mid {
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.progress .mid span,
+.progress .big span {
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.bar-fill.under {
+  background: var(--orange);
+}
+
+.bar-fill.hit {
+  background: var(--green);
+}
+
+.bar-fill.over {
+  background: var(--red);
+}
+
+.status-under {
+  color: #c27400;
+  font-weight: 700;
+}
+
+.status-hit {
+  color: var(--green-dark);
+  font-weight: 800;
+}
+
+.status-over {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.daynav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 8px;
+}
+
+.daybtn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-weight: 900;
+  font-size: 1.2rem;
+  background: #eef2e6;
+}
+
+.daybtn.disabled {
+  opacity: 0.3;
+}
+
+.row.four {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.row.name-row {
+  grid-template-columns: 3fr 1fr;
+}
+
+label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+label.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: flex;
+  align-items: stretch;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.chip button {
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: 0;
+  border-radius: 0;
+}
+
+.chip-add {
+  padding: 8px 6px 8px 14px;
+}
+
+.chip-add span {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.85em;
+}
+
+.chip-x {
+  padding: 8px 12px 8px 6px;
+  color: var(--muted) !important;
+}
+
+.chip button:active {
+  transform: none;
+  background: #eef2e6;
+}
+
+.meals {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.meal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.meal:first-child {
+  border-top: none;
+}
+
+.meal.editing {
+  display: block;
+}
+
+.meal-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meal-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.tag {
+  margin-left: 8px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--blue);
+  border: 1.5px solid var(--blue);
+  border-radius: 6px;
+  padding: 1px 5px;
+  vertical-align: middle;
+}
+
+@media (max-width: 480px) {
+  .row.four {
+    grid-template-columns: 1fr 1fr;
+  }
+}
